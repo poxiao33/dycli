@@ -1,0 +1,32 @@
+Proprietary Binary Distribution License
+
+Copyright (c) 2026 dycli Authors. All Rights Reserved.
+
+1. Grant of License
+You are granted a limited, non-exclusive, non-transferable, revocable license to
+download, install, and execute the compiled binary executables of "dycli" and
+accompanying documentation / AI Agent Skill files solely for lawful personal or
+internal non-commercial evaluation and automation purposes.
+
+2. Restrictions
+Unless expressly authorized in writing by the copyright holder, you may NOT:
+- Decompile, disassemble, reverse engineer, extract bytecode/source code, or
+  attempt to derive the source code of any compiled binary component;
+- Modify, patch, repackage, redistribute, mirror, sublicense, rent, lease, or
+  sell the compiled binaries or any portion thereof;
+- Remove or alter any proprietary notices, labels, or license terms included
+  with the distribution.
+
+3. Third-Party Components & Platform Compliance
+This distribution bundles third-party open-source runtime libraries under their
+respective licenses. "dycli" is an independent tool and is not affiliated with,
+endorsed by, or sponsored by Douyin / ByteDance. Users are solely responsible
+for complying with applicable laws and platform terms of service.
+
+4. Disclaimer of Warranty & Limitation of Liability
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.

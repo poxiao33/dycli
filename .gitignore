@@ -1,0 +1,18 @@
+# Keep repository clean of local binaries, archives, and runtime data
+*.py
+*.pyc
+*.pyo
+*.pyd
+*.dll
+*.exe
+*.zip
+*.tar.gz
+*.7z
+dist/
+build/
+release-assets/
+__pycache__/
+.dycli/
+session.json
+*.har
+.env
