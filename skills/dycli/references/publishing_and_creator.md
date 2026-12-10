@@ -10,13 +10,18 @@ dycli publish images img1.jpg img2.jpg \
   --hashtag "热点话题1" --hashtag "话题2" \
   --visibility private --dry-run
 
-# 正式发布（visibility 可选 public | private | friends，可用 --declare 添加自主声明）
+# 正式发布（visibility 可选 public | private | friends，可用 --declare 添加自主声明，--mix-id 关联合集）
 dycli publish images img1.jpg img2.jpg \
   --title "标题" \
   --text "正文描述" \
   --hashtag "热点话题1" --hashtag "话题2" \
+  --mix-id <MIX_ID> \
   --declare aigc \
   --visibility private
+
+# 若发布时触发安全二次验证（退出码 4），先完成验证，再用返回的 images / creation_id 直接续发，无需重传图片：
+dycli publish images --uploaded-images '[{"uri":"...","width":1080,"height":1440}]' --creation-id <CREATION_ID> \
+  --title "标题" --text "正文描述" --declare aigc --visibility private
 ```
 
 ## 2. 视频发布（`publish video`）
@@ -77,7 +82,7 @@ dycli publish draft                   # 查看创作者草稿
 
 ```bash
 dycli creator info
-dycli creator works --status all --count 20        # status: all | published | reviewing | private | denied
+dycli creator works --status all --count 20        # status: all | published | review | private | rejected
 dycli creator search-works "关键词"
 dycli creator work-update <ITEM_ID> --visibility public   # 修改可见性或下载权限
 dycli creator work-pin <ITEM_ID>                          # 置顶作品（加 --unpin 取消置顶）
@@ -91,7 +96,7 @@ dycli creator notices
 dycli mix list
 dycli mix detail <MIX_ID>
 dycli mix items <MIX_ID>
-dycli mix check "新合集名"
-dycli mix create "新合集名" --desc "简介" --cover cover.jpg
+dycli mix check <ITEM_ID_1> <ITEM_ID_2>               # 检查作品是否可加入合集
+dycli mix create "新合集名" --desc "简介" --cover-uri <COVER_URI> --item <ITEM_ID_1>
 dycli mix delete <MIX_ID>
 ```

@@ -72,9 +72,13 @@ dycli auth verify-sms
 dycli auth verify-sms-code <6位验证码>
 ```
 
-- **视频发布免重传续发**：如果在 `dycli publish video` 时触发二次验证，返回的错误详情 `details.uploaded_media` 中会给出已上传好的 `video_id` 与 `poster_uri`。完成 `dycli auth verify-qr`（或短信验证）后，直接执行下方命令即可完成发布，无需重新上传视频：
+- **视频/图文发布免重传续发**：如果在 `dycli publish video` 或 `dycli publish images` 时触发二次验证，返回的错误详情 `details.uploaded_media` 中会给出已上传好的素材信息。完成 `dycli auth verify-qr`（或短信验证）后，直接续发即可，无需重新上传：
   ```bash
+  # 视频续发
   dycli publish video --video-id <VIDEO_ID> --poster-uri <POSTER_URI> --title "..." --text "..." --declare aigc
+
+  # 图文续发
+  dycli publish images --uploaded-images '<IMAGES_JSON>' --creation-id <CREATION_ID> --title "..." --text "..." --declare aigc
   ```
 
 ## 4. 常见提示处理

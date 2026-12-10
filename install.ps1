@@ -6,7 +6,7 @@
     irm https://raw.githubusercontent.com/poxiao33/dycli/main/install.ps1 | iex
 
 .EXAMPLE
-    .\install.ps1 -Repo "poxiao33/dycli" -Version "v0.1.0" -InstallDir "$HOME\.local\bin\dycli"
+    .\install.ps1 -Repo "poxiao33/dycli" -Version "v0.1.1" -InstallDir "$HOME\.local\bin\dycli"
 #>
 [CmdletBinding()]
 param(

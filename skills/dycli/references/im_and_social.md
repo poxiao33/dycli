@@ -18,7 +18,7 @@ dycli im groups                                    # 群聊列表
 dycli im send-text <USER_ID_OR_CONV_ID> "消息正文"
 dycli im send-text <CONV_ID> "创作者回复" --creator
 dycli im share-video <USER_ID_OR_CONV_ID> <AWEME_ID>
-dycli im mark-read <CONV_ID> --short-id <SHORT_ID> --read-index <INDEX>
+dycli im mark-read <CONV_ID> --short-id <SHORT_ID> --index <INDEX>
 ```
 
 ## 2. 推荐流与搜索（`feed` / `search`）
@@ -44,14 +44,16 @@ dycli video detail <AWEME_ID_OR_URL>
 dycli video comments <AWEME_ID> --count 20
 dycli video replies <AWEME_ID> <COMMENT_ID>
 dycli video related <AWEME_ID>
-dycli video danmaku <AWEME_ID> --duration <MS>
+dycli video danmaku <AWEME_ID> --duration-ms <MS>
 
-# 互动（点赞 / 收藏 / 评论 / 弹幕）
+# 互动（点赞 / 收藏 / 评论 / 弹幕 / 观看记录）
 dycli video like <AWEME_ID>          # 另有 unlike / batch-unlike
 dycli video collect <AWEME_ID>       # 另有 uncollect
 dycli video comment <AWEME_ID> "评论内容"
 dycli video reply <AWEME_ID> <COMMENT_ID> "回复内容"
+dycli video comment-like <AWEME_ID> <COMMENT_ID> --level 1   # 1=一级评论，3=回复评论（另有 comment-unlike）
 dycli video send-danmaku <AWEME_ID> "弹幕" --offset-ms 5000
+dycli video record-history <AWEME_ID> --author-id <AUTHOR_UID>  # 省略 --author-id 时自动查询作者
 ```
 
 ## 4. 用户资料、收藏夹与钱包（`user`）
@@ -60,12 +62,13 @@ dycli video send-danmaku <AWEME_ID> "弹幕" --offset-ms 5000
 dycli user me
 dycli user profile <SEC_UID_OR_URL>
 dycli user posts [SEC_UID]           # 省略 SEC_UID 查看自己作品
-dycli user likes [SEC_UID]           # 喜欢列表
-dycli user collections               # 收藏列表
-dycli user collect-folders           # 收藏夹列表
-dycli user following [SEC_UID]
-dycli user followers [SEC_UID]
+dycli user likes --sec-user-id <SEC_UID>        # 喜欢列表（省略 --sec-user-id 查看自己）
+dycli user collections                          # 收藏列表
+dycli user collect-folders                      # 收藏夹列表
+dycli user following --sec-user-id <SEC_UID>    # 关注列表（省略查看自己）
+dycli user followers --sec-user-id <SEC_UID>    # 粉丝列表（省略查看自己）
 dycli user history
+dycli user record-visit --sec-user-id <SEC_UID_OR_URL>   # 记录主页访问（也可直接传 --record-params）
 dycli user notices
 dycli user wallet
 dycli user wallet-bills

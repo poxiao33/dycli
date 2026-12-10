@@ -49,7 +49,7 @@ irm https://raw.githubusercontent.com/poxiao33/dycli/main/install.ps1 | iex
 如需指定版本或自定义安装目录：
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/poxiao33/dycli/main/install.ps1))) -Version v0.1.0 -InstallDir "$HOME\.local\bin\dycli"
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/poxiao33/dycli/main/install.ps1))) -Version v0.1.1 -InstallDir "$HOME\.local\bin\dycli"
 ```
 
 ### 方式二：手动下载安装
@@ -57,7 +57,7 @@ irm https://raw.githubusercontent.com/poxiao33/dycli/main/install.ps1 | iex
 1. 前往 [Releases](../../releases) 下载最新 `dycli-v*-windows-x86_64.zip` 与 `SHA256SUMS.txt`。
 2. （可选）核对文件校验值：
    ```powershell
-   Get-FileHash .\dycli-v0.1.0-windows-x86_64.zip -Algorithm SHA256
+   Get-FileHash .\dycli-v0.1.1-windows-x86_64.zip -Algorithm SHA256
    Get-Content .\SHA256SUMS.txt
    ```
 3. 解压至任意目录（例如 `%USERPROFILE%\.local\bin\dycli\`），并将该目录加入用户 `PATH`。
